@@ -22,6 +22,10 @@ Please see [Installation](https://github.com/KittyKatt/screenFetch/wiki/Installa
 
 ## Running screenfetch
 
+Run it now, within your browser:
+
+[![Run now on env.now](https://env.now/badges/run-now.svg)](https://env.now/bash/gh/KittyKatt/screenFetch?entrypoint=screenfetch-dev)
+
 To run screenFetch, open a terminal of some sort and type in the command `screenfetch`
 or wherever you saved the script to. This will generate an ASCII logo with the
 information printed to the side of the logo. There are some options that may be
