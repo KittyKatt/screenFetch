@@ -3179,12 +3179,41 @@ asciiText () {
 		myascii="${asc_distro}"
 	elif [[ "$art" ]]; then
 		myascii="custom"
+	elif [[ $XDG_CURRENT_DESKTOP == Paw:UwU || $XDG_SESSION_DESKTOP == paw ]]; then
+		myascii="Paw Desktop"
 	elif [[ "$fake_distro" ]]; then
 		myascii="${fake_distro}"
 	else
 		myascii="${distro}"
 	fi
 	case ${myascii} in
+		"UwU OS"|"UwUOS"|"Uwuos"|"uwuos"|"Paw Desktop"|"pawdesktop")
+			if [[ "$no_color" != "1" ]]; then
+				c1=$(getColor 'red')
+				c2=$(getColor 'light purple')
+				c3=$(getColor 'white')
+				c4=$(getColor 'light red')
+			fi
+			startline=0
+			logowidth=33
+			fulloutput=(
+"    ${c1}▓▓${c2}▒▒▒▒${c1}▓▓▓    ▓▓▓${c2}▒▒▒▒${c1}▓▓       ${c0}%s"
+"  ${c1}▓▓${c2}▒▒▒▒▒▒▒▒▒${c1}▓▓▓▓${c2}▒▒▒▒▒▒▒▒▒${c1}▓▓     ${c0}%s"
+" ${c1}▓${c2}▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒${c1}▓    ${c0}%s"
+"${c1}▓${c2}▒▒▒▒▒▒▒▒▒${c3}██████${c2}▒▒▒▒▒▒▒▒▒▒▒▒▒${c1}▓   ${c0}%s"
+"${c1}▓${c2}▒▒▒▒▒▒▒${c3}███${c4}░░░${c3}██${c4}░░${c3}██${c2}▒▒▒▒▒▒▒▒▒${c1}▓   ${c0}%s"
+" ${c1}▓${c2}▒▒▒▒${c3}█████████${c4}░░${c3}██████${c2}▒▒▒▒▒${c1}▓    ${c0}%s"
+" ${c1}▓▓${c2}▒${c3}██████${c4}░░░${c3}█████${c4}░░░${c3}██${c2}▒▒▒▒${c1}▓▓    ${c0}%s"
+"  ${c1}▓▓${c3}█████${c4}░░░░░░░░${c3}███████${c2}▒▒${c1}▓▓     ${c0}%s"
+"   ${c1}▓▓${c3}█████${c4}░░░░░░░${c3}██${c4}░░░${c3}███${c1}▓▓      ${c0}%s"
+"     ${c1}▓▓${c3}█████${c4}░░░░░░${c3}█████${c1}▓▓        ${c0}%s"
+"       ${c1}▓▓${c3}████████████${c1}▓▓          ${c0}%s"
+"         ${c1}▓▓${c3}████████${c1}▓▓            ${c0}%s"
+"           ${c1}▓▓${c3}████${c1}▓▓              ${c0}%s"
+"             ${c1}▓▓▓▓                ${c0}%s"
+			)
+		;;
+
 		"custom")
 			source "$art"
 		;;
